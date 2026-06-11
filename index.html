@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropa de Elite — Treinamento 06 | PMES 2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#090d1a;--bg2:#0d1220;--card:#111928;--card2:#162236;--card3:#1a2840;
+  --gold:#c9a227;--gold2:#e8c84a;--golddim:rgba(201,162,39,.2);
+  --green:#22c55e;--greend:#166534;--greenbg:rgba(34,197,94,.08);
+  --red:#ef4444;--redd:#7f1d1d;--redbg:rgba(239,68,68,.08);
+  --blue:#60a5fa;--blued:#1e3a5f;--bluebg:rgba(96,165,250,.08);
+  --text:#e2e8f0;--muted:#94a3b8;--dim:#475569;
+  --border:#1e2f45;--border2:#2a3f5a;
+  --r:10px;--r2:6px;
+}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.7;overflow-x:hidden;font-size:15px}
+a{color:var(--gold);text-decoration:none}
+img{max-width:100%;border-radius:var(--r2)}
+strong{color:var(--text)}
+ul,ol{padding-left:20px}
+li{margin:4px 0;color:var(--muted)}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(9,13,26,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,162,39,.2);height:56px;display:flex;align-items:center;padding:0 20px;gap:16px}
+.nav-logo{color:var(--gold);font-weight:900;font-size:.9rem;letter-spacing:.06em;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.nav-badge{background:var(--gold);color:#000;font-size:.6rem;padding:2px 6px;border-radius:4px;font-weight:800}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-btn{background:none;border:1px solid transparent;color:var(--muted);padding:5px 10px;border-radius:5px;cursor:pointer;font-size:.78rem;white-space:nowrap;transition:all .2s;font-family:inherit}
+.nav-btn:hover,.nav-btn.on{color:var(--gold);border-color:var(--golddim);background:rgba(201,162,39,.07)}
+
+/* SECTIONS */
+section{padding:80px 20px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+.sec-lbl{color:var(--gold);font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;font-weight:700;margin-bottom:10px}
+.sec-title{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;margin-bottom:12px}
+.sec-desc{color:var(--muted);max-width:580px}
+.sec-hd{text-align:center;margin-bottom:44px}
+.sec-hd .sec-desc{margin:0 auto}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 24px;border-radius:8px;font-size:.85rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.05em;font-family:inherit}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,39,.3)}
+.btn-out{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-out:hover{background:rgba(201,162,39,.1);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border2);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-green{background:var(--greend);color:var(--green);border:1px solid var(--green)}
+.btn-green:hover{background:#14532d}
+.btn-sm{padding:8px 14px;font-size:.75rem}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.card-gold{border-color:rgba(201,162,39,.3);background:linear-gradient(135deg,rgba(201,162,39,.06) 0%,var(--card) 100%)}
+.card-green{border-color:rgba(34,197,94,.3);background:linear-gradient(135deg,rgba(34,197,94,.06) 0%,var(--card) 100%)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at top,#142038 0%,var(--bg) 65%);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(201,162,39,.06) 1px,transparent 0);background-size:40px 40px;pointer-events:none}
+.hero-pill{background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.3);color:var(--gold);padding:5px 16px;border-radius:20px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:24px;display:inline-block}
+.hero-h1{font-size:clamp(2rem,6vw,4.2rem);font-weight:900;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.hero-h1 span{display:block;color:var(--gold);margin-top:4px}
+.hero-sub{font-size:clamp(.95rem,2.5vw,1.25rem);color:var(--muted);margin:12px 0 8px}
+.hero-desc{max-width:560px;color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:36px}
+.hero-stats{display:flex;gap:32px;margin-bottom:36px;flex-wrap:wrap;justify-content:center}
+.h-stat{text-align:center}
+.h-stat strong{display:block;font-size:2rem;font-weight:900;color:var(--gold);line-height:1}
+.h-stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+/* STRATEGY */
+#strategy{background:var(--bg2)}
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:32px}
+.sg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.sg-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+.sg-card.gn::after{background:var(--green)}
+.sg-card.rd::after{background:var(--red)}
+.sg-num{font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:8px}
+.sg-card.gn .sg-num{color:var(--green)}
+.sg-card.rd .sg-num{color:var(--red)}
+.sg-card h3{font-size:1rem;margin-bottom:8px}
+.sg-card p{font-size:.87rem;color:var(--muted)}
+
+/* MAP */
+#map{background:var(--bg)}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.map-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.map-hd{padding:18px 22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.lv1 .map-hd{background:linear-gradient(to right,#0f2010,#0d1a0d);color:var(--green);border-bottom:1px solid var(--greend)}
+.lv2 .map-hd{background:linear-gradient(to right,#1a1500,#120f00);color:var(--gold);border-bottom:1px solid rgba(201,162,39,.3)}
+.lv3 .map-hd{background:linear-gradient(to right,#200f0f,#160808);color:var(--red);border-bottom:1px solid var(--redd)}
+.map-badge{background:rgba(255,255,255,.08);padding:2px 8px;border-radius:10px;font-size:.7rem;margin-left:auto}
+.map-ul{padding:14px 22px;list-style:none}
+.map-ul li{padding:9px 0;border-bottom:1px solid var(--border);font-size:.87rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.map-ul li:last-child{border-bottom:none}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.lv1 .dot{background:var(--green)}
+.lv2 .dot{background:var(--gold)}
+.lv3 .dot{background:var(--red)}
+
+/* THEORY */
+#theory{background:var(--bg2)}
+.mod-list{display:flex;flex-direction:column;gap:8px}
+.mod-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
+.mod-item.open{border-color:rgba(201,162,39,.35)}
+.mod-trig{width:100%;background:none;border:none;color:var(--text);padding:18px 22px;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;transition:background .2s;font-family:inherit}
+.mod-trig:hover{background:rgba(255,255,255,.02)}
+.mod-num{width:34px;height:34px;border-radius:7px;background:rgba(201,162,39,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.mod-tit{font-weight:700;font-size:.95rem;flex:1}
+.mod-lv{font-size:.72rem;color:var(--muted);margin-top:2px}
+.mod-arr{color:var(--dim);transition:transform .3s;font-size:1.1rem;flex-shrink:0}
+.mod-item.open .mod-arr{transform:rotate(180deg)}
+.mod-body{display:none;padding:0 22px 24px;border-top:1px solid var(--border)}
+.mod-item.open .mod-body{display:block}
+
+/* THEORY COMPONENTS */
+.t-obj{background:var(--bluebg);border:1px solid rgba(96,165,250,.25);border-left:3px solid var(--blue);border-radius:var(--r2);padding:14px 16px;margin:18px 0}
+.t-obj-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--blue);margin-bottom:5px}
+.t-text{font-size:.9rem;color:var(--muted);margin:10px 0;line-height:1.8}
+.t-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.t-title.gd{color:var(--gold);border-color:rgba(201,162,39,.25)}
+.t-title.gn{color:var(--green);border-color:rgba(34,197,94,.2)}
+.t-title.rd{color:var(--red);border-color:rgba(239,68,68,.2)}
+.t-title.bl{color:var(--blue);border-color:rgba(96,165,250,.2)}
+
+/* FORMULA BOX */
+.fbox{background:var(--card2);border:1px solid rgba(201,162,39,.3);border-radius:var(--r);padding:20px;margin:12px 0}
+.fbox-title{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:10px}
+.fbox-eq{text-align:center;font-size:1.05rem;font-weight:700;color:var(--gold2);padding:12px;background:rgba(201,162,39,.07);border-radius:6px;margin:10px 0;font-family:'Courier New',monospace;letter-spacing:.02em}
+.fbox-items{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.fbox-item{font-size:.83rem;color:var(--muted);padding-left:10px;border-left:2px solid rgba(201,162,39,.3)}
+
+/* TIP BOXES */
+.tip{border-radius:var(--r2);padding:14px 16px;margin:12px 0}
+.tip-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:6px}
+.tip.gd{background:rgba(201,162,39,.07);border:1px solid rgba(201,162,39,.25);border-left:3px solid var(--gold)}
+.tip.gd .tip-lbl{color:var(--gold)}
+.tip.gn{background:var(--greenbg);border:1px solid rgba(34,197,94,.2);border-left:3px solid var(--green)}
+.tip.gn .tip-lbl{color:var(--green)}
+.tip.rd{background:var(--redbg);border:1px solid rgba(239,68,68,.2);border-left:3px solid var(--red)}
+.tip.rd .tip-lbl{color:var(--red)}
+.tip.bl{background:var(--bluebg);border:1px solid rgba(96,165,250,.2);border-left:3px solid var(--blue)}
+.tip.bl .tip-lbl{color:var(--blue)}
+.tip p,.tip li{font-size:.87rem;color:var(--muted)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.step{display:flex;gap:10px;align-items:flex-start}
+.snum{width:24px;height:24px;border-radius:50%;background:rgba(201,162,39,.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;margin-top:2px}
+.step span{font-size:.87rem;color:var(--muted)}
+
+/* TABLE */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+.tt{width:100%;border-collapse:collapse;font-size:.83rem;min-width:400px}
+.tt th{background:rgba(201,162,39,.12);color:var(--gold);padding:10px 12px;text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid rgba(201,162,39,.25);white-space:nowrap}
+.tt td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+.tt tr:last-child td{border-bottom:none}
+.tt tr:hover td{background:rgba(255,255,255,.02);color:var(--text)}
+.kw{color:var(--gold2);font-weight:600}
+
+/* EXAMPLE BOX */
+.ex{background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:18px;margin:12px 0}
+.ex-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-bottom:10px}
+.ex-step{background:rgba(201,162,39,.06);border-radius:4px;padding:8px 12px;margin:6px 0;font-size:.85rem;font-family:'Courier New',monospace;color:var(--gold2)}
+.ex-text{font-size:.87rem;color:var(--muted);margin:6px 0}
+
+/* MINI MAP */
+.mmap{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mmap-node{background:var(--card3);border:1px solid var(--border2);border-radius:6px;padding:8px 14px;font-size:.8rem;color:var(--muted);position:relative}
+.mmap-node.center{background:rgba(201,162,39,.12);border-color:rgba(201,162,39,.35);color:var(--gold);font-weight:700}
+
+/* QUIZ */
+#quiz{background:var(--bg)}
+.quiz-wrap{max-width:780px;margin:0 auto}
+.quiz-start{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:40px;text-align:center}
+.q-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.q-stats{display:flex;gap:18px;flex-wrap:wrap}
+.q-stat{font-size:.8rem;color:var(--muted)}
+.q-stat strong{color:var(--text)}
+.q-pbar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-bottom:20px;overflow:hidden}
+.q-pfill{height:100%;background:linear-gradient(to right,var(--gold),var(--gold2));border-radius:2px;transition:width .5s}
+.q-card{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:28px;margin-bottom:16px;animation:fadeIn .3s}
+.q-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.q-tag{background:rgba(255,255,255,.05);border:1px solid var(--border);padding:3px 9px;border-radius:4px;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.q-tag.subj{color:var(--gold);border-color:rgba(201,162,39,.3);background:rgba(201,162,39,.07)}
+.q-n{font-size:.75rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em}
+.q-txt{font-size:.95rem;line-height:1.85;margin-bottom:20px}
+.q-fig{background:var(--card2);border:1px solid var(--border2);border-radius:8px;padding:18px;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:8px;cursor:pointer;text-align:left;transition:all .2s;font-size:.88rem;line-height:1.5;font-family:inherit}
+.opt:hover:not(:disabled){border-color:rgba(201,162,39,.4);background:rgba(201,162,39,.05)}
+.opt.sel{border-color:var(--gold);background:rgba(201,162,39,.1)}
+.opt.ok{border-color:var(--green)!important;background:var(--greenbg)!important;color:var(--green)!important}
+.opt.ng{border-color:var(--red)!important;background:var(--redbg)!important;color:var(--red)!important}
+.opt:disabled{cursor:default}
+.opt-l{width:26px;height:26px;border-radius:5px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0}
+.opt.ok .opt-l{background:rgba(34,197,94,.2)}
+.opt.ng .opt-l{background:rgba(239,68,68,.2)}
+.fb{display:none;border-radius:10px;padding:20px;margin:14px 0;animation:fadeIn .3s}
+.fb.ok-fb{background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.25)}
+.fb.ng-fb{background:var(--redbg);border:1px solid rgba(239,68,68,.25)}
+.fb-title{font-size:.95rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.fb.ok-fb .fb-title{color:var(--green)}
+.fb.ng-fb .fb-title{color:var(--red)}
+.comm{font-size:.85rem;line-height:1.85;color:var(--muted)}
+.comm .cs{margin:12px 0}
+.comm .cl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--gold);margin-bottom:5px}
+.comm .cx{background:var(--card3);border-radius:5px;padding:9px 12px;font-family:'Courier New',monospace;font-size:.82rem;color:var(--gold2);margin:5px 0}
+.comm .cp{color:var(--muted);margin:4px 0;font-size:.85rem}
+.comm strong{color:var(--text)}
+.q-nav{display:flex;justify-content:flex-end;margin-top:14px}
+
+/* RESULTS */
+#results{background:var(--bg2);display:none}
+.res-wrap{max-width:580px;margin:0 auto;text-align:center}
+.res-score{font-size:5.5rem;font-weight:900;color:var(--gold);line-height:1;margin:16px 0 6px}
+.res-lbl{color:var(--muted);margin-bottom:28px}
+.res-cls{display:inline-block;padding:10px 24px;border-radius:7px;font-weight:700;font-size:1rem;margin-bottom:16px}
+.res-msg{color:var(--muted);max-width:460px;margin:0 auto 28px;font-size:.9rem}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.res-item{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 8px;text-align:center}
+.res-item strong{display:block;font-size:1.7rem;font-weight:900;margin-bottom:3px}
+.res-item span{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.res-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:#060910;border-top:1px solid var(--border);padding:36px 20px;text-align:center;color:var(--muted);font-size:.82rem}
+.foot-logo{font-size:1rem;font-weight:900;color:var(--gold);margin-bottom:6px}
+
+/* UTILS */
+.hidden{display:none!important}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+.tag{display:inline-block;background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.25);color:var(--gold);padding:2px 8px;border-radius:4px;font-size:.72rem;font-weight:600}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  section{padding:70px 14px 50px}
+  .q-card{padding:18px}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{gap:20px}
+  .mod-tit{font-size:.88rem}
+}
+
+/* VENN */
+.venn-svg{display:block;margin:0 auto}
+
+/* DIAGRAM */
+.prism-wrap,.angle-wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:10px}
+.angle-box{display:flex;flex-direction:column;align-items:center;gap:6px}
+.angle-lbl{font-size:.78rem;color:var(--muted);text-align:center}
+
+/* CHECKLIST */
+.ck-list{list-style:none;padding:0;margin:10px 0}
+.ck-list li{padding:7px 0;border-bottom:1px solid var(--border);font-size:.87rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.ck-list li:last-child{border-bottom:none}
+.ck{width:18px;height:18px;border-radius:4px;background:rgba(34,197,94,.15);border:1px solid var(--greend);display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;color:var(--green)}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-logo">★ TROPA DE ELITE <span class="nav-badge">T06</span></div>
+  <div class="nav-links">
+    <button class="nav-btn on" onclick="goto('hero')">Início</button>
+    <button class="nav-btn" onclick="goto('strategy')">Estratégia</button>
+    <button class="nav-btn" onclick="goto('map')">Mapa</button>
+    <button class="nav-btn" onclick="goto('theory')">Teoria</button>
+    <button class="nav-btn" onclick="goto('quiz')">Jogo</button>
+    <button class="nav-btn" onclick="goto('results')">Resultado</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pill">★ PMES 2026 — Soldado PM — Banca IDECAN</div>
+  <h1 class="hero-h1">TROPA DE ELITE<span>TREINAMENTO 06</span></h1>
+  <p class="hero-sub">Matemática e Raciocínio Lógico para Soldado PM</p>
+  <p class="hero-desc">Domine os pontos essenciais, garanta o mínimo da disciplina e avance por missões até passar de fase.</p>
+  <div class="hero-stats">
+    <div class="h-stat"><strong>14</strong><span>Questões</span></div>
+    <div class="h-stat"><strong>14</strong><span>Módulos Teoria</span></div>
+    <div class="h-stat"><strong>30%</strong><span>Meta Mínima</span></div>
+    <div class="h-stat"><strong>2024</strong><span>IDECAN / PM-ES</span></div>
+  </div>
+  <div class="hero-btns">
+    <button class="btn btn-gold" onclick="goto('theory')">📚 Começar Teoria</button>
+    <button class="btn btn-out" onclick="startQuiz()">⚔️ Ir para o Jogo</button>
+    <button class="btn btn-ghost" onclick="goto('strategy')">🎯 Ver Estratégia</button>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-hd">
+      <p class="sec-lbl">★ Estratégia de Sobrevivência</p>
+      <h2 class="sec-title">Jogue o Jogo da <span style="color:var(--gold)">Banca</span></h2>
+      <p class="sec-desc">Você não precisa gabaritar para ser aprovado. Você precisa ser estratégico.</p>
+    </div>
+    <div class="sg-grid">
+      <div class="sg-card"><div class="sg-num">30%</div><h3>Mínimo por Disciplina</h3><p>O edital exige 30% em cada disciplina. Com 20 questões, você precisa acertar pelo menos <strong>6 questões</strong> para não ser eliminado da prova.</p></div>
+      <div class="sg-card gn"><div class="sg-num" style="color:var(--green)">50%</div><h3>Aprovação no Total</h3><p>Para a aprovação final você precisa de 50% da pontuação total da prova objetiva — <strong>40 pontos</strong> em 80 possíveis.</p></div>
+      <div class="sg-card rd"><div class="sg-num" style="color:var(--red)">6</div><h3>Seu Número Mágico</h3><p>Em uma prova com 20 questões de Raciocínio Lógico, <strong>6 acertos nos tópicos mais fáceis</strong> já te mantêm no jogo da aprovação.</p></div>
+    </div>
+    <div class="card card-gold">
+      <h3 style="color:var(--gold);margin-bottom:18px">⚔️ As 4 Regras de Guerra</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px">
+        <div><div style="font-weight:700;margin-bottom:5px">1. Garanta os 6 acertos</div><p class="t-text" style="margin:0">Foque nos tópicos do Nível 1. Dominando apenas o fácil, você já entra no jogo da aprovação.</p></div>
+        <div><div style="font-weight:700;margin-bottom:5px">2. Não brigue com o difícil</div><p class="t-text" style="margin:0">SAC e Trigonometria valem o mesmo ponto que Interpretação de Enunciados. Pule e garanta o fácil.</p></div>
+        <div><div style="font-weight:700;margin-bottom:5px">3. Use o rascunho</div><p class="t-text" style="margin:0">A IDECAN testa sua atenção. Liste os dados, circule a pergunta e nunca resolva só "de cabeça".</p></div>
+        <div><div style="font-weight:700;margin-bottom:5px">4. Equilibre as matérias</div><p class="t-text" style="margin:0">Se Matemática está difícil, compense com Português, Geografia e História. São 80 pontos no total.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-hd">
+      <p class="sec-lbl">🗺️ Mapa do Aprendizado</p>
+      <h2 class="sec-title">Do Mais Fácil ao <span style="color:var(--gold)">Mais Complexo</span></h2>
+      <p class="sec-desc">Comece pelos frutos baixos, construa confiança, depois avance progressivamente.</p>
+    </div>
+    <div class="map-grid">
+      <div class="map-card lv1">
+        <div class="map-hd">🌿 Nível 1 — Frutos Baixos<span class="map-badge">Prioridade Máxima</span></div>
+        <ul class="map-ul">
+          <li><span class="dot"></span>Interpretação de enunciados matemáticos</li>
+          <li><span class="dot"></span>Operações básicas e frações</li>
+          <li><span class="dot"></span>Porcentagem e descontos básicos</li>
+          <li><span class="dot"></span>Proposições lógicas iniciais (E, OU)</li>
+          <li><span class="dot"></span>Padrões lógicos com palavras e números</li>
+        </ul>
+      </div>
+      <div class="map-card lv2">
+        <div class="map-hd">⚡ Nível 2 — Meio de Campo<span class="map-badge">Prática e Memória</span></div>
+        <ul class="map-ul">
+          <li><span class="dot"></span>Média aritmética e leitura de tabelas</li>
+          <li><span class="dot"></span>Ângulos e geometria básica</li>
+          <li><span class="dot"></span>Equação do 1º grau e raciocínio reverso</li>
+          <li><span class="dot"></span>Sistemas de equações</li>
+          <li><span class="dot"></span>Leis de De Morgan</li>
+        </ul>
+      </div>
+      <div class="map-card lv3">
+        <div class="map-hd">🔥 Nível 3 — O Desafio<span class="map-badge">Se tiver tempo</span></div>
+        <ul class="map-ul">
+          <li><span class="dot"></span>Matemática Financeira — SAC</li>
+          <li><span class="dot"></span>Trigonometria</li>
+          <li><span class="dot"></span>Área de triângulo e volume de prisma</li>
+          <li><span class="dot"></span>Probabilidade e eventos sucessivos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section id="theory">
+  <div class="wrap">
+    <div class="sec-hd">
+      <p class="sec-lbl">📚 Módulo 1</p>
+      <h2 class="sec-title">Teoria <span style="color:var(--gold)">Imersiva</span></h2>
+      <p class="sec-desc">14 módulos organizados do zero ao avançado. Estude um por vez, sem pular etapas.</p>
+    </div>
+    <div class="mod-list" id="modList"></div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-hd">
+      <p class="sec-lbl">⚔️ Módulo 2</p>
+      <h2 class="sec-title">Jogo de <span style="color:var(--gold)">Questões</span></h2>
+      <p class="sec-desc">14 questões IDECAN — PM-ES 2024. Meta mínima: 30% (4 de 14). Gabarito comentado após cada resposta.</p>
+    </div>
+    <div class="quiz-wrap">
+      <div id="quizStart" class="quiz-start">
+        <div style="font-size:2.5rem;margin-bottom:14px">⚔️</div>
+        <h3 style="font-size:1.4rem;margin-bottom:10px">Pronto para o combate?</h3>
+        <p style="color:var(--muted);max-width:400px;margin:0 auto 20px;font-size:.9rem">14 questões da banca IDECAN — PM-ES 2024. Matemática e Raciocínio Lógico para Soldado.</p>
+        <div style="display:flex;gap:28px;justify-content:center;margin:20px 0;flex-wrap:wrap">
+          <div style="text-align:center"><strong style="font-size:1.5rem;color:var(--gold)">14</strong><br><small style="color:var(--muted)">Questões</small></div>
+          <div style="text-align:center"><strong style="font-size:1.5rem;color:var(--green)">30%</strong><br><small style="color:var(--muted)">Meta Mínima</small></div>
+          <div style="text-align:center"><strong style="font-size:1.5rem;color:var(--blue)">2024</strong><br><small style="color:var(--muted)">Ano IDECAN</small></div>
+        </div>
+        <button class="btn btn-gold" onclick="startQuiz()">⚔️ INICIAR MISSÃO</button>
+      </div>
+      <div id="quizPlay" class="hidden">
+        <div class="q-hd">
+          <div class="q-stats">
+            <div class="q-stat">Questão <strong id="qNum">1</strong>/14</div>
+            <div class="q-stat">✅ <strong id="qAcertos">0</strong></div>
+            <div class="q-stat">❌ <strong id="qErros">0</strong></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="restartQuiz()">↺ Reiniciar</button>
+        </div>
+        <div class="q-pbar"><div class="q-pfill" id="qFill" style="width:0%"></div></div>
+        <div id="qArea"></div>
+        <div class="q-nav hidden" id="qNav">
+          <button class="btn btn-gold" id="qNextBtn" onclick="nextQ()">Próxima Missão →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="res-wrap">
+      <p class="sec-lbl">🏆 Missão Concluída</p>
+      <div class="res-score" id="resScore">0%</div>
+      <p class="res-lbl">de aproveitamento no Treinamento 06</p>
+      <div class="res-cls" id="resCls">—</div>
+      <p class="res-msg" id="resMsg">—</p>
+      <div class="res-grid">
+        <div class="res-item"><strong>14</strong><span>Total</span></div>
+        <div class="res-item"><strong id="rAc" style="color:var(--green)">0</strong><span>Acertos</span></div>
+        <div class="res-item"><strong id="rEr" style="color:var(--red)">0</strong><span>Erros</span></div>
+        <div class="res-item"><strong id="rPct" style="color:var(--gold)">0%</strong><span>Aproveit.</span></div>
+      </div>
+      <div class="res-btns">
+        <button class="btn btn-gold" onclick="restartQuiz()">↺ Refazer Treinamento</button>
+        <button class="btn btn-out" onclick="reviewErrors()">📋 Revisar Erros</button>
+        <button class="btn btn-ghost" onclick="goto('theory')">📚 Rever Teoria</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">★ TROPA DE ELITE — INTENSIVO DE QUESTÕES</div>
+  <p>PMES 2026 — Soldado PM — Matemática e Raciocínio Lógico — Banca IDECAN</p>
+  <p style="margin-top:4px">Treinamento 06 — Questões IDECAN / PM-ES 2024</p>
+  <p style="margin-top:14px;font-size:.72rem;color:var(--dim)">Material de uso exclusivo do curso. Questões reproduzidas do banco IDECAN/PM-ES para fins didáticos.</p>
+</footer>
+
+<script>
+// ===== NAV =====
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+// ===== MODULES =====
+const MODS=[
+{num:'01',title:'Como Traduzir Enunciados da IDECAN',level:'🌿 Nível 1 — Frutos Baixos',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Aprender a ler problemas matemáticos com "olhos de detetive". Perder o medo dos textos longos e identificar o que realmente importa para a conta.</p></div>
+<p class="t-text">Todo problema começa com a leitura. A IDECAN adora contar histórias longas antes de pedir a conta. O candidato que sabe fazer a continha erra porque não entendeu o texto.</p>
+<div class="tip bl"><div class="tip-lbl">🔍 MÉTODO DO DETETIVE — FATIAR O PROBLEMA</div>
+<ul><li><strong style="color:var(--text)">Cenário:</strong> a historinha de contexto — não muda a conta</li>
+<li><strong style="color:var(--text)">Dados numéricos:</strong> as quantidades que aparecem — sublinhe todas</li>
+<li><strong style="color:var(--text)">Comando:</strong> a pergunta final — circule sempre, é onde você deve chegar</li></ul></div>
+<p class="t-title gd">Tradutor Matemático</p>
+<div class="tw"><table class="tt"><thead><tr><th>Expressão no enunciado</th><th>Operação</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td class="kw">"Soma", "Total", "Juntos", "Acrescentou"</td><td>+ Adição</td><td>"A soma de A e B" → A+B</td></tr>
+<tr><td class="kw">"Diferença", "Resto", "Sobrou", "A menos que"</td><td>− Subtração</td><td>"Quanto sobrou" → total − usado</td></tr>
+<tr><td class="kw">"Dobro", "Triplo", "Produto", "Vezes"</td><td>× Multiplicação</td><td>"O dobro de 20" → 2×20=40</td></tr>
+<tr><td class="kw">"Metade", "Terça parte", "Quociente", "Razão"</td><td>÷ Divisão</td><td>"A terça parte de 120" → 120÷3=40</td></tr>
+<tr><td class="kw">"Resulta em", "É igual a", "Ficando com"</td><td>= Igual</td><td>Indica o resultado final</td></tr>
+</tbody></table></div>
+<div class="fbox"><div class="fbox-title">⭐ REGRA DE OURO</div>
+<div class="fbox-eq">LEIA → SUBLINHE DADOS → CIRCULE A PERGUNTA → ESCREVA A CONTA → RESOLVA</div>
+<div class="fbox-items"><div class="fbox-item">Nunca comece a conta antes de anotar os dados separados no rascunho</div>
+<div class="fbox-item">Circule sempre a pergunta final para saber onde precisa chegar</div></div></div>
+<p class="t-title gn">Passo a Passo em Prova</p>
+<div class="steps">
+<div class="step"><span class="snum">1</span><span>Leia o texto inteiro UMA vez para entender a história</span></div>
+<div class="step"><span class="snum">2</span><span>Releia sublinhando os números e anotando dados no rascunho</span></div>
+<div class="step"><span class="snum">3</span><span>Circule a pergunta final — é onde você precisa chegar</span></div>
+<div class="step"><span class="snum">4</span><span>Traduza o texto para operações matemáticas usando o Tradutor</span></div>
+<div class="step"><span class="snum">5</span><span>Resolva e confira se o resultado faz sentido com a realidade</span></div></div>
+<div class="tip rd"><div class="tip-lbl">🚨 PEGADINHA CLÁSSICA DA IDECAN</div>
+<p>A banca coloca <strong>"dados inúteis"</strong> para testar seu foco. Também coloca o resultado de um passo intermediário como alternativa. O candidato apressado marca esse número achando que acabou — mas a pergunta era outra!</p>
+<p style="margin-top:8px">Exemplo: a banca pergunta "quem ficou na base" mas a alternativa tentadora é "quem saiu". Sempre releia a pergunta antes de marcar.</p></div>
+<ul class="ck-list"><li><span class="ck">✓</span>Sei identificar o cenário (historinha), os dados e o comando</li>
+<li><span class="ck">✓</span>Consigo traduzir "dobro", "terça parte", "diferença" para operações</li>
+<li><span class="ck">✓</span>Sempre uso rascunho para listar dados antes de calcular</li></ul>`},
+
+{num:'02',title:'Operações Básicas e Frações',level:'🌿 Nível 1 — Frutos Baixos',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Dominar as 4 operações e entender frações de uma vez por todas. Perder o medo das "letras com barra" e saber calcular a fração de um número.</p></div>
+<p class="t-title gd">As 4 Operações</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0">
+<div class="ex"><div class="ex-lbl">Adição (+)</div><p class="ex-text">Juntar quantidades. Quando chega mais gente, você soma.</p></div>
+<div class="ex"><div class="ex-lbl">Subtração (−)</div><p class="ex-text">Tirar ou comparar. "Quanto sobrou" ou "quanto falta".</p></div>
+<div class="ex"><div class="ex-lbl">Multiplicação (×)</div><p class="ex-text">Soma rápida de grupos iguais. 4 grupos de 5 = 4×5=20.</p></div>
+<div class="ex"><div class="ex-lbl">Divisão (÷)</div><p class="ex-text">Repartir igualmente. 20 balas entre 4 crianças = 5 cada.</p></div></div>
+<p class="t-title gd">Frações — Sem Medo</p>
+<p class="t-text">Uma fração é apenas um pedaço de alguma coisa. Em <strong>3/4</strong>: o número de baixo (4) diz em quantas partes foi cortado. O número de cima (3) diz quantas partes você pegou.</p>
+<div class="fbox"><div class="fbox-title">⭐ REGRA DE OURO DAS FRAÇÕES</div>
+<div class="fbox-eq">Fração DE um número = Divide pelo de baixo × Multiplica pelo de cima</div>
+<div class="fbox-items"><div class="fbox-item">3/5 de 40 → 40÷5 = 8 (cada parte) → 8×3 = 24</div>
+<div class="fbox-item">1/4 de 120 → 120÷4 = 30</div>
+<div class="fbox-item">"A terça parte de X" → X÷3</div></div></div>
+<div class="tw"><table class="tt"><thead><tr><th>Expressão textual</th><th>Fração</th><th>Como calcular</th></tr></thead><tbody>
+<tr><td class="kw">"Um terço" / "A terça parte"</td><td>1/3</td><td>Divida por 3</td></tr>
+<tr><td class="kw">"Um quarto" / "A quarta parte"</td><td>1/4</td><td>Divida por 4</td></tr>
+<tr><td class="kw">"A metade"</td><td>1/2</td><td>Divida por 2</td></tr>
+<tr><td class="kw">"Dois quintos"</td><td>2/5</td><td>Divida por 5, multiplique por 2</td></tr>
+<tr><td class="kw">"A razão entre A e B"</td><td>A/B</td><td>A dividido por B</td></tr>
+</tbody></table></div>
+<div class="tip rd"><div class="tip-lbl">🚨 ATENÇÃO</div><p>A questão quase sempre pede o <strong>restante</strong>, não a fração que você calculou! Se 1/4 foi para o treinamento, a pergunta é sobre os 3/4 que ficaram na reserva. Sempre releia o comando.</p></div>`},
+
+{num:'03',title:'Porcentagem e Descontos Sucessivos',level:'🌿 Nível 1 — Frutos Baixos',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Entender o que o símbolo % significa de verdade, calcular porcentagem de um número e resolver o famoso problema dos descontos sucessivos sem cair na armadilha.</p></div>
+<p class="t-text">Porcentagem significa <strong>"por cem"</strong>. O símbolo % é apenas uma forma de escrever "÷100". 30% de 200 = 30×200÷100 = 60.</p>
+<div class="fbox"><div class="fbox-title">FÓRMULA DA PORCENTAGEM</div>
+<div class="fbox-eq">Valor = (Porcentagem × Total) ÷ 100</div>
+<div class="fbox-items"><div class="fbox-item">30% de 200 → (30 × 200) ÷ 100 = 60</div>
+<div class="fbox-item">10% de qualquer número → divida por 10 (ande a vírgula 1 casa)</div>
+<div class="fbox-item">1% de qualquer número → divida por 100 (ande a vírgula 2 casas)</div></div></div>
+<p class="t-title rd">O Grande Vilão: Descontos Sucessivos</p>
+<p class="t-text">Se uma loja dá 20% de desconto e depois mais 10%, o total NÃO é 30%! O segundo desconto é calculado sobre o <strong>novo preço</strong> (já menor), não sobre o original.</p>
+<div class="steps">
+<div class="step"><span class="snum">1</span><span>Identifique o valor inicial (preço original)</span></div>
+<div class="step"><span class="snum">2</span><span>Calcule o 1º desconto e subtraia → novo preço</span></div>
+<div class="step"><span class="snum">3</span><span>Calcule o 2º desconto SOBRE O NOVO PREÇO</span></div>
+<div class="step"><span class="snum">4</span><span>Subtraia o 2º desconto para obter o preço final</span></div></div>
+<div class="ex"><div class="ex-lbl">Exemplo IDECAN (Questão 05)</div>
+<p class="ex-text">Camisa R$120. 1º desconto: 30% de 120 = 36 → novo preço: 84. 2º desconto: 10% de 84 = 8,40 → preço final: <strong>R$75,60</strong></p></div>
+<div class="tw"><table class="tt"><thead><tr><th>Situação</th><th>Como calcular</th><th>Erro comum</th></tr></thead><tbody>
+<tr><td class="kw">Desconto de 15%</td><td>Valor × 15 ÷ 100 = desconto. Valor − desconto = preço final</td><td>Esquecer de subtrair</td></tr>
+<tr><td class="kw">Aumento de 10%</td><td>Valor × 10 ÷ 100 = acréscimo. Valor + acréscimo = novo preço</td><td>Somar em vez de calcular %</td></tr>
+<tr><td class="kw">2 descontos seguidos</td><td>Calcule 1 por vez. NUNCA some as %</td><td>Somar 30%+10% = 40% (ERRADO)</td></tr>
+</tbody></table></div>
+<div class="tip rd"><div class="tip-lbl">🚨 NUNCA some as porcentagens!</div><p>20%+10% não é 30% de desconto. O segundo desconto é sobre o valor já reduzido, então o desconto total em reais será sempre menor que a soma das porcentagens sugere.</p></div>`},
+
+{num:'04',title:'Equação do 1º Grau e Raciocínio Reverso',level:'⚡ Nível 2 — Meio de Campo',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Entender que equação é uma balança equilibrada e dominar o "Método do Caranguejo" — voltar no tempo para resolver problemas sem montar equações complexas.</p></div>
+<p class="t-text">Uma equação é uma igualdade com um valor desconhecido (x). Pense numa balança: o que você fizer de um lado, tem que fazer do outro para não desequilibrar.</p>
+<div class="fbox"><div class="fbox-title">MÉTODO DO CARANGUEJO — RACIOCÍNIO REVERSO</div>
+<div class="fbox-eq">Quando a questão dá o resultado FINAL → vá de trás para frente trocando cada operação pela inversa</div>
+<div class="fbox-items"><div class="fbox-item">Somar → vira Subtrair ao voltar</div>
+<div class="fbox-item">Subtrair → vira Somar ao voltar</div>
+<div class="fbox-item">Multiplicar → vira Dividir ao voltar</div>
+<div class="fbox-item">Dividir → vira Multiplicar ao voltar</div></div></div>
+<div class="ex"><div class="ex-lbl">Exemplo Guiado</div>
+<p class="ex-text">"Pensei em um número, multipliquei por 2, somei 10, resultado: 30. Qual o número?"</p>
+<div class="ex-step">Resultado: 30</div>
+<div class="ex-step">Último passo foi +10 → desfaço: 30 − 10 = 20</div>
+<div class="ex-step">Passo anterior foi ×2 → desfaço: 20 ÷ 2 = 10</div>
+<div class="ex-step">Resposta: O número era 10 ✓</div></div>
+<div class="tip gd"><div class="tip-lbl">⭐ REGRA DE OURO</div><p>Quando a questão dá o valor FINAL da história, não sofra montando equação gigante. Faça o caminho de volta do final para o início, trocando cada sinal pela operação contrária.</p></div>
+<div class="tw"><table class="tt"><thead><tr><th>Texto</th><th>Tradução</th></tr></thead><tbody>
+<tr><td class="kw">"Um número qualquer"</td><td>= x (incógnita)</td></tr>
+<tr><td class="kw">"O triplo de um número"</td><td>= 3x</td></tr>
+<tr><td class="kw">"A metade de um número"</td><td>= x÷2</td></tr>
+<tr><td class="kw">"Aumentado de 5"</td><td>= +5</td></tr>
+<tr><td class="kw">"Diminuído de 10"</td><td>= −10</td></tr>
+</tbody></table></div>`},
+
+{num:'05',title:'Sistemas de Equações em Problemas Práticos',level:'⚡ Nível 2 — Meio de Campo',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Resolver problemas com dois produtos desconhecidos usando o Método da Substituição — o famoso problema da "lista de compras".</p></div>
+<p class="t-text">Quando a questão fala de duas compras com dois produtos diferentes, você tem duas equações e dois desconhecidos. É preciso isolar uma letra e substituir.</p>
+<div class="fbox"><div class="fbox-title">MÉTODO DA SUBSTITUIÇÃO — 3 FASES</div>
+<div class="fbox-eq">ISOLAR → SUBSTITUIR → RESOLVER</div>
+<div class="fbox-items"><div class="fbox-item">Fase 1: Isole uma letra na equação mais simples (ex: B = 30 − 3C)</div>
+<div class="fbox-item">Fase 2: Substitua esse valor na outra equação</div>
+<div class="fbox-item">Fase 3: Resolva a equação com uma só letra, depois volte para achar a outra</div></div></div>
+<div class="ex"><div class="ex-lbl">Exemplo IDECAN (Questão 02 — Clara na feira)</div>
+<p class="ex-text">1º dia: 3C + 1B = 30 | 2º dia: 1C + 2B = 20</p>
+<div class="ex-step">Isola B na 1ª: B = 30 − 3C</div>
+<div class="ex-step">Substitui na 2ª: C + 2(30−3C) = 20 → C + 60 − 6C = 20 → −5C = −40 → C = 8</div>
+<div class="ex-step">Acha B: B = 30 − 3×8 = 30 − 24 = 6</div>
+<div class="ex-step">3º dia (2C + 3B): 2×8 + 3×6 = 16 + 18 = R$34 ✓</div></div>
+<div class="tip rd"><div class="tip-lbl">🚨 ATENÇÃO</div><p>A banca quase sempre pede o valor de uma <strong>"terceira compra"</strong>, não o preço dos itens individuais. Leia a pergunta final com cuidado após descobrir os valores de C e B.</p></div>
+<div class="tip gd"><div class="tip-lbl">⭐ BIZU</div><p>Ao montar o sistema, nunca misture as situações: <strong>Equação 1 = Dia 1 | Equação 2 = Dia 2</strong>.</p></div>`},
+
+{num:'06',title:'Média Aritmética e Leitura de Tabelas',level:'⚡ Nível 2 — Meio de Campo',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Entender média como "valor de equilíbrio" e nunca mais se perder em tabelas com dados.</p></div>
+<div class="fbox"><div class="fbox-title">FÓRMULA DA MÉDIA ARITMÉTICA</div>
+<div class="fbox-eq">Média = (Soma de todos os valores) ÷ (Quantidade de itens)</div>
+<div class="fbox-items"><div class="fbox-item"><strong>Quando usar:</strong> questão pedir "média", "média por rodada/dia/item", "valor médio"</div>
+<div class="fbox-item"><strong>Erro comum:</strong> somar os valores e esquecer de dividir pela quantidade</div>
+<div class="fbox-item"><strong>Verificação:</strong> o resultado deve estar ENTRE o menor e o maior valor</div></div></div>
+<p class="t-text">Tabelas são formas organizadas de apresentar dados. O segredo é <strong>listar todos os números no rascunho</strong> antes de somar — nunca some "de cabeça".</p>
+<div class="ex"><div class="ex-lbl">Exemplo IDECAN (Questão 07 — Gols por Rodada)</div>
+<p class="ex-text">Rodadas: 16, 18, 17, 13, 15, 21, 20, 19, 23 | Total de rodadas: 9</p>
+<div class="ex-step">Soma passo a passo: 16+18=34 | 34+17=51 | 51+13=64 | 64+15=79</div>
+<div class="ex-step">79+21=100 | 100+20=120 | 120+19=139 | 139+23=162</div>
+<div class="ex-step">Média: 162 ÷ 9 = 18 ✓</div>
+<div class="ex-step">Conferência: 18 está entre 13 (menor) e 23 (maior). Faz sentido!</div></div>
+<div class="tip gd"><div class="tip-lbl">⭐ REGRA DE OURO</div><p>Se o resultado da média estiver fora do intervalo (maior que o maior ou menor que o menor valor), você errou a conta. A média é sempre um <strong>ponto de equilíbrio</strong>.</p></div>`},
+
+{num:'07',title:'Ângulos e Geometria Básica',level:'⚡ Nível 2 — Meio de Campo',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Identificar os tipos de ângulos pelo nome sem precisar fazer cálculos complexos. É uma questão de vocabulário geométrico.</p></div>
+<p class="t-text">Ângulo é a medida da abertura entre duas linhas que se encontram. Use a <strong>quina de uma parede (90°)</strong> como referência mental.</p>
+<div class="prism-wrap">
+  <svg width="300" height="160" viewBox="0 0 300 160" class="venn-svg">
+    <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#94a3b8"/></marker></defs>
+    <!-- Ângulo Agudo -->
+    <line x1="20" y1="130" x2="70" y2="130" stroke="#22c55e" stroke-width="2"/>
+    <line x1="20" y1="130" x2="45" y2="60" stroke="#22c55e" stroke-width="2"/>
+    <path d="M 35 130 A 15 15 0 0 1 27 107" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="15" y="150" fill="#22c55e" font-size="11" font-family="sans-serif">45° — AGUDO</text>
+    <text x="8" y="163" fill="#94a3b8" font-size="9" font-family="sans-serif">Menor que 90°</text>
+    <!-- Ângulo Reto -->
+    <line x1="120" y1="130" x2="190" y2="130" stroke="#c9a227" stroke-width="2"/>
+    <line x1="120" y1="130" x2="120" y2="60" stroke="#c9a227" stroke-width="2"/>
+    <rect x="120" y="115" width="15" height="15" fill="none" stroke="#c9a227" stroke-width="1.5"/>
+    <text x="110" y="150" fill="#c9a227" font-size="11" font-family="sans-serif">90° — RETO</text>
+    <text x="105" y="163" fill="#94a3b8" font-size="9" font-family="sans-serif">Quina perfeita</text>
+    <!-- Ângulo Obtuso -->
+    <line x1="220" y1="130" x2="295" y2="130" stroke="#ef4444" stroke-width="2"/>
+    <line x1="220" y1="130" x2="195" y2="75" stroke="#ef4444" stroke-width="2"/>
+    <path d="M 240 130 A 20 20 0 0 1 205 110" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="210" y="150" fill="#ef4444" font-size="11" font-family="sans-serif">135° — OBTUSO</text>
+    <text x="205" y="163" fill="#94a3b8" font-size="9" font-family="sans-serif">Maior que 90°</text>
+  </svg>
+</div>
+<div class="tw"><table class="tt"><thead><tr><th>Tipo</th><th>Medida</th><th>Como identificar</th><th>Pegadinha IDECAN</th></tr></thead><tbody>
+<tr><td class="kw">Agudo</td><td>Menor que 90°</td><td>Mais fechado que a quina da parede. Parece ponta de agulha.</td><td>Confundir agudo com obtuso</td></tr>
+<tr><td class="kw">Reto</td><td>Exatamente 90°</td><td>A quina perfeita da parede. Tem um quadradinho no símbolo.</td><td>Marcar "obtuso" por descuido</td></tr>
+<tr><td class="kw">Obtuso</td><td>Entre 90° e 180°</td><td>Mais aberto que a quina da parede. "Abertão".</td><td>Ignorar a palavra "respectivamente"</td></tr>
+<tr><td class="kw">Raso</td><td>180°</td><td>Uma linha perfeitamente esticada.</td><td>Raramente cobra, mas é útil saber</td></tr>
+</tbody></table></div>
+<div class="tip rd"><div class="tip-lbl">🚨 PALAVRA-ARMADILHA: "RESPECTIVAMENTE"</div><p>Quando a questão pede os nomes "respectivamente", você DEVE dar os nomes na mesma ordem que os números apareceram. Se a ordem é 90°, 135°, 45° → a resposta é <strong>reto, obtuso, agudo</strong>.</p></div>`},
+
+{num:'08',title:'Área de Triângulo e Volume de Prisma Triangular',level:'🔥 Nível 3 — Desafio',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Calcular espaço em 2D (área) e 3D (volume). Aprender a "não multiplicar as 3 medidas direto" — o erro mais comum nesse tema.</p></div>
+<div class="fbox"><div class="fbox-title">FÓRMULA DA ÁREA DO TRIÂNGULO</div>
+<div class="fbox-eq">Área = (Base × Altura) ÷ 2</div>
+<div class="fbox-items"><div class="fbox-item"><strong>Base e Altura:</strong> as duas medidas que formam o ângulo reto (o "L" na figura)</div>
+<div class="fbox-item"><strong>Por que dividir por 2:</strong> o triângulo é metade de um retângulo</div></div></div>
+<div class="fbox"><div class="fbox-title">FÓRMULA DO VOLUME DO PRISMA TRIANGULAR</div>
+<div class="fbox-eq">Volume = Área da Base × Comprimento (profundidade)</div>
+<div class="fbox-items"><div class="fbox-item"><strong>Passo 1:</strong> calcule a Área do triângulo da frente (base × altura ÷ 2)</div>
+<div class="fbox-item"><strong>Passo 2:</strong> multiplique pelo comprimento da peça</div>
+<div class="fbox-item"><strong>Nunca:</strong> multiplique as 3 medidas direto — isso dá o dobro do certo!</div></div></div>
+<div style="text-align:center;margin:14px 0">
+<svg width="280" height="160" viewBox="0 0 280 160" class="venn-svg">
+  <!-- Prisma triangular simplificado -->
+  <polygon points="40,130 130,130 85,50" fill="rgba(201,162,39,0.15)" stroke="var(--gold)" stroke-width="2"/>
+  <polygon points="130,130 220,130 175,50" fill="rgba(201,162,39,0.08)" stroke="rgba(201,162,39,0.5)" stroke-width="1.5" stroke-dasharray="4"/>
+  <line x1="85" y1="50" x2="175" y2="50" stroke="var(--gold)" stroke-width="2"/>
+  <line x1="40" y1="130" x2="130" y2="130" stroke="var(--gold)" stroke-width="2"/>
+  <line x1="40" y1="130" x2="130" y2="130" stroke="var(--gold)" stroke-width="2"/>
+  <!-- Dimensões -->
+  <text x="70" y="147" fill="#c9a227" font-size="10" font-family="sans-serif" text-anchor="middle">9 cm</text>
+  <text x="25" y="92" fill="#22c55e" font-size="10" font-family="sans-serif">12 cm</text>
+  <text x="168" y="92" fill="#60a5fa" font-size="10" font-family="sans-serif">16 cm</text>
+  <text x="55" y="100" fill="#94a3b8" font-size="9" font-family="sans-serif">base</text>
+  <text x="55" y="112" fill="#94a3b8" font-size="9" font-family="sans-serif">triâng.</text>
+  <!-- ângulo reto -->
+  <rect x="40" y="115" width="10" height="10" fill="none" stroke="#c9a227" stroke-width="1"/>
+</svg>
+<p style="font-size:.78rem;color:var(--muted);margin-top:4px">Prisma triangular — base 9cm × altura 12cm × comprimento 16cm</p></div>
+<div class="ex"><div class="ex-lbl">Resolução Questão 08</div>
+<div class="ex-step">Área da base (triângulo): (9 × 12) ÷ 2 = 108 ÷ 2 = 54 cm²</div>
+<div class="ex-step">Volume: 54 × 16 = 864 cm³ ✓</div>
+<div class="ex-step">Verificação: caixa retangular seria 9×12×16=1728. Metade = 864 ✓</div></div>
+<div class="tip rd"><div class="tip-lbl">🚨 ERRO CLÁSSICO</div><p>Nunca multiplique as 3 dimensões direto (9×12×16=1728). Esse valor é o dobro do correto. Sempre calcule a área do triângulo primeiro e depois multiplique pelo comprimento.</p></div>`},
+
+{num:'09',title:'Probabilidade Básica e Eventos Sucessivos',level:'🔥 Nível 3 — Desafio',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Calcular a "chance" de algo acontecer e entender a regra do "E" para eventos que se repetem.</p></div>
+<div class="fbox"><div class="fbox-title">FÓRMULA DA PROBABILIDADE</div>
+<div class="fbox-eq">P = Casos Favoráveis ÷ Total de Possibilidades</div>
+<div class="fbox-items"><div class="fbox-item"><strong>Casos favoráveis:</strong> o que você quer (ex: números primos)</div>
+<div class="fbox-item"><strong>Total de possibilidades:</strong> tudo que pode acontecer (ex: dado de 8 faces → 8)</div>
+<div class="fbox-item"><strong>Regra do "E":</strong> para 2 eventos, multiplique as probabilidades</div></div></div>
+<div class="tip rd"><div class="tip-lbl">🚨 NÚMEROS PRIMOS — CUIDADO REDOBRADO</div>
+<p><strong>O número 1 NÃO é primo.</strong> O número 2 É primo (único par primo).</p>
+<p>Primos de 1 a 8: <strong>2, 3, 5, 7</strong> — são 4 primos em 8 possibilidades → P = 4/8 = 1/2</p></div>
+<div class="tw"><table class="tt"><thead><tr><th>Conceito</th><th>Significado</th><th>Exemplo</th><th>Pegadinha</th></tr></thead><tbody>
+<tr><td class="kw">Espaço amostral</td><td>Total de possibilidades</td><td>Dado de 8 faces → 8</td><td>Dado de 8 faces ≠ dado comum de 6</td></tr>
+<tr><td class="kw">Eventos favoráveis</td><td>O que você quer</td><td>Números primos de 1 a 8 → {2,3,5,7}</td><td>1 não é primo!</td></tr>
+<tr><td class="kw">Regra do "E"</td><td>Dois eventos seguidos</td><td>Primo E primo: 1/2 × 1/2 = 1/4</td><td>Não some — MULTIPLIQUE</td></tr>
+</tbody></table></div>
+<div class="ex"><div class="ex-lbl">Questão 04 — Dado octaedro (8 faces), lançado 2 vezes. P(primo nos 2)?</div>
+<div class="ex-step">Primos de 1 a 8: 2, 3, 5, 7 → 4 números primos</div>
+<div class="ex-step">P(primo) = 4/8 = 1/2</div>
+<div class="ex-step">Regra do "E" (2 lançamentos): 1/2 × 1/2 = 1/4 ✓</div></div>
+<div class="tip gd"><div class="tip-lbl">⭐ BIZU</div><p>Quando a questão diz "lançado DUAS vezes" e pede primo em AMBAS → multiplique as frações. Nunca some.</p></div>`},
+
+{num:'10',title:'Matemática Financeira — Sistema SAC',level:'🔥 Nível 3 — Desafio',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Entender o Sistema de Amortização Constante e calcular o valor de qualquer prestação específica em 4 passos.</p></div>
+<p class="t-text"><strong>SAC = Sistema de Amortização Constante.</strong> A parte que abate a dívida (amortização) é fixa todo mês. Os juros diminuem porque o saldo devedor cai. Por isso as prestações <strong>começam mais altas e vão caindo</strong>.</p>
+<div class="fbox"><div class="fbox-title">DECOMPOSIÇÃO DA PRESTAÇÃO SAC</div>
+<div class="fbox-eq">Prestação = Amortização + Juros do Mês</div>
+<div class="fbox-items"><div class="fbox-item"><strong>Amortização:</strong> Dívida Total ÷ Número de Meses (FIXA todo mês)</div>
+<div class="fbox-item"><strong>Saldo Devedor:</strong> Dívida Total − (Amortização × Meses Já Pagos)</div>
+<div class="fbox-item"><strong>Juros:</strong> Taxa (%) × Saldo Devedor atual</div></div></div>
+<div class="tw"><table class="tt"><thead><tr><th>Elemento</th><th>O que significa</th><th>Como calcular</th><th>Atenção</th></tr></thead><tbody>
+<tr><td class="kw">Amortização</td><td>Parte que abate a dívida</td><td>Dívida ÷ N° de meses</td><td>É FIXA em todos os meses do SAC</td></tr>
+<tr><td class="kw">Saldo Devedor</td><td>O quanto ainda deve</td><td>Dívida − (Amort × meses pagos)</td><td>Para a 5ª, já foram pagos 4 meses</td></tr>
+<tr><td class="kw">Juros</td><td>"Aluguel" do dinheiro</td><td>Taxa × Saldo Devedor</td><td>Calculado sobre o saldo ATUAL</td></tr>
+<tr><td class="kw">Prestação</td><td>O boleto do mês</td><td>Amort. + Juros do mês</td><td>Diminui todo mês no SAC</td></tr>
+</tbody></table></div>
+<div class="steps">
+<div class="step"><span class="snum">1</span><span><strong>Amortização:</strong> Dívida Total ÷ N° de meses</span></div>
+<div class="step"><span class="snum">2</span><span><strong>Meses já pagos:</strong> Se quer a 5ª prestação → já pagou 4</span></div>
+<div class="step"><span class="snum">3</span><span><strong>Saldo Devedor:</strong> Dívida − (Amortização × meses pagos)</span></div>
+<div class="step"><span class="snum">4</span><span><strong>Juros:</strong> Taxa × Saldo Devedor</span></div>
+<div class="step"><span class="snum">5</span><span><strong>Prestação:</strong> Amortização + Juros</span></div></div>
+<div class="ex"><div class="ex-lbl">Questão 09 — SAC R$20.000, 10 meses, 2% ao mês. 5ª prestação?</div>
+<div class="ex-step">Amortização: 20.000 ÷ 10 = R$2.000 (fixa)</div>
+<div class="ex-step">Saldo Devedor (antes da 5ª): 20.000 − (4 × 2.000) = 20.000 − 8.000 = R$12.000</div>
+<div class="ex-step">Juros: 2% × 12.000 = R$240</div>
+<div class="ex-step">Prestação: 2.000 + 240 = R$2.240 ✓</div></div>`},
+
+{num:'11',title:'Trigonometria para Concursos',level:'🔥 Nível 3 — Desafio',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">A trigonometria na IDECAN não é difícil: é simplificação de expressões. Você só precisa de 3 peças do quebra-cabeça.</p></div>
+<div class="fbox"><div class="fbox-title">PEÇA 1 — RELAÇÃO FUNDAMENTAL (Use sempre)</div>
+<div class="fbox-eq">sen²(x) + cos²(x) = 1</div>
+<div class="fbox-items"><div class="fbox-item">Se aparecer (1 − cos²x) → troque por sen²x</div>
+<div class="fbox-item">Se aparecer (1 − sen²x) → troque por cos²x</div></div></div>
+<div class="fbox"><div class="fbox-title">PEÇA 2 — COTANGENTE</div>
+<div class="fbox-eq">cotg(x) = cos(x) ÷ sen(x)</div>
+<div class="fbox-items"><div class="fbox-item">cotg²(x) = cos²(x) ÷ sen²(x)</div></div></div>
+<div class="fbox"><div class="fbox-title">PEÇA 3 — "CHUVEIRINHO" (Distributiva)</div>
+<div class="fbox-eq">A × (B + C) = A×B + A×C</div>
+<div class="fbox-items"><div class="fbox-item">Multiplique o termo de fora por TODOS os termos de dentro</div></div></div>
+<div class="ex"><div class="ex-lbl">Questão 01 — (1 + cotg²x) × (1 − cos²x)</div>
+<div class="ex-step">Troca (1 − cos²x) = sen²x → (1 + cotg²x) × sen²x</div>
+<div class="ex-step">Troca cotg²x = cos²x/sen²x → (1 + cos²x/sen²x) × sen²x</div>
+<div class="ex-step">Chuveirinho: 1×sen²x + (cos²x/sen²x)×sen²x = sen²x + cos²x</div>
+<div class="ex-step">Relação fundamental: sen²x + cos²x = 1 ✓</div></div>
+<div class="tw"><table class="tt"><thead><tr><th>Identidade</th><th>Fórmula</th><th>Quando usar</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td class="kw">Relação fundamental</td><td>sen²x + cos²x = 1</td><td>Sempre que aparecer esta soma</td><td>É sempre igual a 1, sem exceção</td></tr>
+<tr><td class="kw">Derivada da fund.</td><td>(1−cos²x) = sen²x</td><td>Substituição direta</td><td>Só vale com o expoente ²</td></tr>
+<tr><td class="kw">Cotangente</td><td>cotg = cos/sen</td><td>Toda vez que aparecer cotg</td><td>Transforme tudo em sen e cos primeiro</td></tr>
+</tbody></table></div>
+<div class="tip gd"><div class="tip-lbl">⭐ ESTRATÉGIA</div><p>Transforme tudo em seno e cosseno → faça o chuveirinho → cancele o que puder (sen² ÷ sen² = 1) → aplique a relação fundamental. O resultado quase sempre é 1.</p></div>`},
+
+{num:'12',title:'Raciocínio Lógico — Proposições e Conectivos',level:'🌿 Nível 1 — Frutos Baixos',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Parar de ler lógica como "texto" e passar a ler como fórmula matemática com regras rígidas. Dominar o conectivo SE...ENTÃO é 80% da lógica em concursos.</p></div>
+<div class="tw"><table class="tt"><thead><tr><th>Conectivo</th><th>Símbolo</th><th>Quando é FALSO</th><th>Pegadinha IDECAN</th></tr></thead><tbody>
+<tr><td class="kw">E (Conjunção)</td><td>∧</td><td>Quando pelo menos 1 parte é falsa</td><td>As duas partes precisam ser V para dar V</td></tr>
+<tr><td class="kw">OU (Disjunção)</td><td>∨</td><td>Só quando as duas partes são falsas</td><td>Basta 1 parte ser V para dar V</td></tr>
+<tr><td class="kw">SE...ENTÃO</td><td>→</td><td>APENAS quando V → F (Vera Fischer)</td><td>V→F=F é o único caso falso!</td></tr>
+<tr><td class="kw">NÃO (Negação)</td><td>~</td><td>Inverte o valor: V vira F e F vira V</td><td>~~p = p (dois NONs se cancelam)</td></tr>
+</tbody></table></div>
+<div class="fbox"><div class="fbox-title">⭐ A REGRA DE OURO DO SE...ENTÃO</div>
+<div class="fbox-eq">"A Vera Fischer é Falsa" — V → F = F (único caso falso)</div>
+<div class="fbox-items"><div class="fbox-item">V → V = V (Verdade leva a Verdade = Verdade)</div>
+<div class="fbox-item">F → V = V (Mentira leva a Verdade = Verdade)</div>
+<div class="fbox-item">F → F = V (Mentira leva a Mentira = Verdade)</div>
+<div class="fbox-item">V → F = F (ÚNICA exceção — Vera Fischer)</div></div></div>
+<div class="ex"><div class="ex-lbl">Método do Efeito Dominó (Questão 10)</div>
+<p class="ex-text">I: Carlos não joga xadrez OU Bruno joga dama | II: Se Bruno joga dama → Arthur joga gamão | III: Arthur NÃO joga gamão</p>
+<div class="ex-step">Passo 1 (âncora): III é verdade → Arthur NÃO joga gamão (certo)</div>
+<div class="ex-step">Passo 2 (dominó em II): "Arthur joga gamão" é FALSO. Para II ser V: Bruno NÃO joga dama (evita Vera Fischer)</div>
+<div class="ex-step">Passo 3 (dominó em I): "Bruno joga dama" é FALSO. Para I ser V: "Carlos não joga xadrez" é VERDADE</div>
+<div class="ex-step">Conclusão: Bruno NÃO joga dama ✓ (Alternativa E)</div></div>
+<div class="tip gd"><div class="tip-lbl">⭐ ESTRATÉGIA</div><p>Sempre comece pela frase SEM conectivo (a âncora). Ela dá 100% de certeza. Depois use o efeito dominó para determinar o valor das outras partes.</p></div>`},
+
+{num:'13',title:'Leis de De Morgan — Negação de Proposições',level:'⚡ Nível 2 — Meio de Campo',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Negar proposições compostas com E e OU usando o "Chuveirinho da Negação". É o assunto mais cobrado em lógica da IDECAN.</p></div>
+<div class="fbox"><div class="fbox-title">LEIS DE DE MORGAN — O CHUVEIRINHO</div>
+<div class="fbox-eq">~(p ∧ q) = ~p ∨ ~q | ~(p ∨ q) = ~p ∧ ~q</div>
+<div class="fbox-items"><div class="fbox-item">Negar o "E" → troque por "OU" (e negue as partes)</div>
+<div class="fbox-item">Negar o "OU" → troque por "E" (e negue as partes)</div>
+<div class="fbox-item">~~p = p (dois negações se cancelam e viram positivo)</div></div></div>
+<div class="steps">
+<div class="step"><span class="snum">1</span><span>Identifique o conectivo original (E ou OU)</span></div>
+<div class="step"><span class="snum">2</span><span>Negue a primeira parte (~ entrando no parênteses)</span></div>
+<div class="step"><span class="snum">3</span><span>Troque o conectivo (E ↔ OU)</span></div>
+<div class="step"><span class="snum">4</span><span>Negue a segunda parte</span></div>
+<div class="step"><span class="snum">5</span><span>Se havia ~p → nega de novo → vira p (positivo)</span></div></div>
+<div class="ex"><div class="ex-lbl">Questão 12 — ~ (~p ∨ q) onde p: André estuda; q: Arthur viaja</div>
+<div class="ex-step">Ataque 1: ~ ataca ~p → ~~p = p (André gosta de estudar) ✓</div>
+<div class="ex-step">Ataque 2: ~ ataca ∨ → vira ∧ (E) ✓</div>
+<div class="ex-step">Ataque 3: ~ ataca q → ~q (Arthur NÃO gosta de viajar) ✓</div>
+<div class="ex-step">Resultado: p ∧ ~q = "André gosta de estudar E Arthur NÃO gosta de viajar" ✓</div></div>
+<div class="tip rd"><div class="tip-lbl">🚨 NUNCA mantenha o conectivo igual!</div><p>Se a alternativa <strong>não trocou o OU por E</strong> (ou vice-versa), descarte imediatamente. A troca do conectivo é obrigatória nas Leis de De Morgan.</p></div>`},
+
+{num:'14',title:'Padrões Lógicos com Palavras e Números',level:'🌿 Nível 1 — Frutos Baixos',body:`
+<div class="t-obj"><div class="t-obj-lbl">Objetivo</div><p style="font-size:.88rem;color:var(--muted)">Descobrir a regra escondida que transforma palavras em números. 90% dessas questões se resolve contando letras, vogais e consoantes.</p></div>
+<div class="fbox"><div class="fbox-title">MÉTODO DO DETETIVE — RAIO-X DAS PALAVRAS</div>
+<div class="fbox-eq">Total de letras | Vogais | Consoantes</div>
+<div class="fbox-items"><div class="fbox-item">Conte o total de letras da palavra</div>
+<div class="fbox-item">Conte as vogais (A, E, I, O, U)</div>
+<div class="fbox-item">Conte as consoantes</div>
+<div class="fbox-item">Compare com o código numérico dado pela banca</div>
+<div class="fbox-item">Procure a operação que ligue esses números ao código</div></div></div>
+<div class="ex"><div class="ex-lbl">Questão 11 — Decifrando o padrão</div>
+<div class="ex-step">ABACATE → 7 letras | A,A,A,E = 4 vogais | B,C,T = 3 consoantes → Código: 738</div>
+<div class="ex-step">Padrão: (Total)(Consoantes)(Vogais×2) → 7, 3, 4×2=8 → 738 ✓</div>
+<div class="ex-step">BANANA → 6 letras | A,A,A = 3 vogais | B,N,N = 3 consoantes → 636 → 6, 3, 3×2=6 → 636 ✓</div>
+<div class="ex-step">GROSELHA → 8 letras | O,E,A = 3 vogais | G,R,S,L,H = 5 consoantes → 8, 5, 3×2=6 → 856 ✓</div></div>
+<div class="tip gd"><div class="tip-lbl">⭐ BIZU</div><p>NUNCA tente resolver de cabeça. Sempre escreva a palavra, sublinhe vogais, conte consoantes. A lógica <strong>aparece visualmente</strong> no rascunho.</p></div>
+<div class="tip rd"><div class="tip-lbl">🚨 ATENÇÃO</div><p>Teste a regra em TODAS as palavras dadas antes de aplicar na palavra-alvo. Se não funcionar em todas, a regra está errada — procure outro padrão.</p></div>`}
+];
+
+function toggleMod(el){
+  const item=el.closest('.mod-item');
+  item.classList.toggle('open');
+}
+
+function buildMods(){
+  const c=document.getElementById('modList');
+  c.innerHTML=MODS.map((m,i)=>`
+<div class="mod-item" id="mod${i}">
+  <button class="mod-trig" onclick="toggleMod(this)">
+    <span class="mod-num">${m.num}</span>
+    <div><div class="mod-tit">${m.title}</div><div class="mod-lv">${m.level}</div></div>
+    <span class="mod-arr">▾</span>
+  </button>
+  <div class="mod-body">${m.body}</div>
+</div>`).join('');
+}
+
+// ===== QUESTIONS DATA =====
+const QS=[
+{num:1,subject:'Trigonometria',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'O produto de (1 + cotg² x) por (1 − cos² x), para todo x real e x ≠ kπ, é igual a:',
+fig:'',
+opts:['tg² x','1','sec² x','0','sen² x'],
+cor:1,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa B — 1</div></div>
+<div class="cs"><div class="cl">📖 Traduzindo o Problema</div>
+<p class="cp">Não se assuste com "cotg" e "cos". Em trigonometria, a IDECAN pede simplificação: substituir peças por versões mais simples até chegar num número limpo.</p></div>
+<div class="cs"><div class="cl">🔧 Resolução Passo a Passo</div>
+<div class="cx">Passo 1: (1 − cos²x) = sen²x (Relação Fundamental)</div>
+<div class="cx">→ Expressão: (1 + cotg²x) × sen²x</div>
+<div class="cx">Passo 2: cotg²x = cos²x / sen²x</div>
+<div class="cx">→ Expressão: (1 + cos²x/sen²x) × sen²x</div>
+<div class="cx">Passo 3: Chuveirinho (Distributiva)</div>
+<div class="cx">→ 1 × sen²x + (cos²x/sen²x) × sen²x</div>
+<div class="cx">→ sen²x + cos²x (sen² cancela com sen²)</div>
+<div class="cx">Passo 4: sen²x + cos²x = 1 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinha</div>
+<p class="cp">As outras alternativas são restos de cálculos onde o candidato para no meio ou erra na hora de cancelar a fração. Quem aplica os 3 passos corretamente sempre chega em 1.</p></div>
+<div class="cs"><div class="cl">⭐ Bizu</div>
+<p class="cp">Em simplificação trigonométrica da IDECAN, o resultado quase sempre é <strong>1</strong>. Se sua conta deu outra coisa, revise os passos.</p></div>`},
+
+{num:2,subject:'Sistemas de Equações',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Clara foi ao hortifruti três vezes numa mesma semana. No 1º dia comprou 3 kg de cenoura e 1 bandeja de brócolis gastando R$30,00. No 2º dia comprou 1 kg de cenoura e 2 bandejas de brócolis gastando R$20,00. No 3º dia comprou 2 kg de cenoura e 3 bandejas de brócolis. Os preços não sofreram alteração. O valor gasto por Clara, em reais, no terceiro dia foi de:',
+fig:'',
+opts:['R$ 38,00','R$ 16,00','R$ 34,00','R$ 26,00','R$ 18,00'],
+cor:2,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa C — R$34,00</div></div>
+<div class="cs"><div class="cl">📖 Tradução</div>
+<p class="cp">C = preço de 1 kg de cenoura | B = preço de 1 bandeja de brócolis</p>
+<div class="cx">Equação 1: 3C + 1B = 30</div>
+<div class="cx">Equação 2: 1C + 2B = 20</div>
+<div class="cx">Pergunta: 2C + 3B = ?</div></div>
+<div class="cs"><div class="cl">🔧 Resolução</div>
+<div class="cx">Isola B na Eq1: B = 30 − 3C</div>
+<div class="cx">Substitui na Eq2: C + 2(30−3C) = 20</div>
+<div class="cx">→ C + 60 − 6C = 20 → −5C = −40 → C = 8</div>
+<div class="cx">Acha B: B = 30 − 3×8 = 30 − 24 = 6</div>
+<div class="cx">3º dia: 2×8 + 3×6 = 16 + 18 = R$34 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinha</div>
+<p class="cp">R$16 (letra B) é só o custo das cenouras do 3º dia. R$18 (E) é só os brócolis. A banca coloca esses valores intermediários como alternativas para pegar quem para no meio.</p></div>`},
+
+{num:3,subject:'Geometria — Ângulos',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Em um trapézio foram identificados dois ângulos de 90°, um ângulo de 135° e um de 45°. As três medidas (90°, 135° e 45°) recebem o nome, respectivamente, de:',
+fig:`<div style="text-align:center">
+<svg width="320" height="120" viewBox="0 0 320 120" class="venn-svg">
+  <!-- Trapézio -->
+  <polygon points="50,90 270,90 230,30 90,30" fill="rgba(201,162,39,0.08)" stroke="var(--gold)" stroke-width="2"/>
+  <!-- Ângulo reto em 50,90 -->
+  <rect x="50" y="75" width="12" height="12" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="20" y="108" fill="#22c55e" font-size="11" font-family="sans-serif">90°</text>
+  <!-- Ângulo obtuso em 90,30 -->
+  <path d="M 90 30 L 110 30" stroke="#ef4444" stroke-width="1.5" fill="none"/>
+  <path d="M 90 30 L 95 50" stroke="#ef4444" stroke-width="1.5" fill="none"/>
+  <path d="M 100 30 A 10 10 0 0 1 94 47" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="75" y="20" fill="#ef4444" font-size="11" font-family="sans-serif">135°</text>
+  <!-- Ângulo agudo em 230,30 -->
+  <path d="M 230 30 L 255 30" stroke="#60a5fa" stroke-width="1.5" fill="none"/>
+  <path d="M 230 30 L 250 60" stroke="#60a5fa" stroke-width="1.5" fill="none"/>
+  <path d="M 244 30 A 14 14 0 0 1 237 52" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="232" y="20" fill="#60a5fa" font-size="11" font-family="sans-serif">45°</text>
+  <!-- Ângulo reto em 270,90 -->
+  <rect x="258" y="75" width="12" height="12" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="268" y="108" fill="#22c55e" font-size="11" font-family="sans-serif">90°</text>
+</svg>
+<p style="font-size:.75rem;color:var(--muted);margin-top:4px">Trapézio com ângulos 90°, 135° e 45° identificados</p></div>`,
+opts:['ângulo obtuso, ângulo agudo e ângulo reto','ângulo reto, ângulo agudo e ângulo obtuso','ângulo agudo, ângulo reto e ângulo obtuso','ângulo agudo, ângulo obtuso e ângulo reto','ângulo reto, ângulo obtuso e ângulo agudo'],
+cor:4,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa E — reto, obtuso e agudo</div></div>
+<div class="cs"><div class="cl">📖 Classificação dos Ângulos</div>
+<div class="cx">90° → exatamente a quina da parede → ÂNGULO RETO</div>
+<div class="cx">135° → maior que 90° → ÂNGULO OBTUSO (abertão)</div>
+<div class="cx">45° → menor que 90° → ÂNGULO AGUDO (fechado, ponta de agulha)</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinha Principal</div>
+<p class="cp">A palavra <strong>"respectivamente"</strong> é a chave. Você deve dar os nomes NA MESMA ORDEM em que os números apareceram: primeiro 90°, depois 135°, depois 45°. Alternativas A a D misturam a ordem ou os nomes.</p></div>
+<div class="cs"><div class="cl">⭐ Bizu</div>
+<p class="cp">Use a quina da parede como referência: mais fechado que a quina = agudo; a própria quina = reto; mais aberto = obtuso.</p></div>`},
+
+{num:4,subject:'Probabilidade',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Arthur lançou duas vezes um dado no formato de octaedro (8 faces numeradas de 1 a 8). A probabilidade de ter saído número primo nos dois lançamentos é igual a:',
+fig:'',
+opts:['1/2','1/5','1/4','1/6','1/8'],
+cor:2,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa C — 1/4</div></div>
+<div class="cs"><div class="cl">📖 Tradução</div>
+<p class="cp">Dado de 8 faces (1 a 8). Lançado 2 vezes. Queremos primo nas DUAS vezes → Regra do "E" (multiplicar).</p></div>
+<div class="cs"><div class="cl">🔧 Resolução</div>
+<div class="cx">Primos de 1 a 8: 2, 3, 5, 7 → 4 primos (o 1 NÃO é primo!)</div>
+<div class="cx">P(primo) = 4/8 = 1/2</div>
+<div class="cx">Dois lançamentos (Regra do E): 1/2 × 1/2 = 1/4 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinhas</div>
+<p class="cp">A: 1/2 → esqueceu que são 2 lançamentos. D: 1/6 → confundiu com dado de 6 faces. E: 1/8 → confundiu de várias formas. <strong>Lembre: 1 não é primo. 2 é primo (único par primo).</strong></p></div>`},
+
+{num:5,subject:'Porcentagem — Descontos Sucessivos',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Uma loja de outlet tem todos os produtos com 30% de desconto na etiqueta, e quem pagar com PIX ganha mais 10% de desconto sobre o valor final da conta. Bruno comprou uma camisa com etiqueta de R$120,00 e pagou com PIX. O valor, em reais, que Bruno vai pagar é igual a:',
+fig:'',
+opts:['R$ 80,00','R$ 84,00','R$ 70,20','R$ 75,60','R$ 78,40'],
+cor:3,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa D — R$75,60</div></div>
+<div class="cs"><div class="cl">🔧 Resolução (Descontos Sucessivos)</div>
+<div class="cx">Valor inicial: R$120,00</div>
+<div class="cx">1º desconto (30% de 120): 30×120÷100 = R$36</div>
+<div class="cx">Preço após 1º desconto: 120 − 36 = R$84</div>
+<div class="cx">2º desconto (10% de 84): 84÷10 = R$8,40</div>
+<div class="cx">Preço final: 84 − 8,40 = R$75,60 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinha Principal</div>
+<p class="cp"><strong>NUNCA some 30%+10%=40%.</strong> 40% de 120 seria R$48 de desconto (preço final: R$72), o que está ERRADO. O 2º desconto é sobre R$84 (não R$120).</p>
+<p class="cp">A letra B (R$84) é o preço após o 1º desconto — a banca coloca para pegar quem esqueceu do PIX.</p></div>`},
+
+{num:6,subject:'Equação / Raciocínio Reverso',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Ricardo distribuiu toda sua coleção de gibis igualmente entre 4 sobrinhos, e ainda sobraram 3 gibis com ele. Cada sobrinho deu 4 gibis para um mesmo amigo, e o amigo ficou com a mesma quantidade de gibis que cada sobrinho. O total de gibis que Ricardo possuía antes da distribuição é igual a:',
+fig:'',
+opts:['80','67','83','64','77'],
+cor:2,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa C — 83</div></div>
+<div class="cs"><div class="cl">🔧 Método do Caranguejo</div>
+<div class="cx">Passo 1: 4 sobrinhos × 4 gibis cada = 16 gibis para o amigo</div>
+<div class="cx">Passo 2: Amigo ficou com 16 → cada sobrinho também ficou com 16 (enunciado)</div>
+<div class="cx">Passo 3: Antes de dar 4 para o amigo, cada sobrinho tinha 16 + 4 = 20</div>
+<div class="cx">Passo 4: Ricardo deu 20 para cada um dos 4: 4 × 20 = 80 gibis distribuídos</div>
+<div class="cx">Passo 5: Sobraram 3 com Ricardo: Total = 80 + 3 = 83 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Verificação</div>
+<p class="cp">83 − 3 = 80. 80 ÷ 4 = 20 por sobrinho. 20 − 4 = 16 com cada sobrinho. O amigo recebeu 4×4=16. Tudo bate!</p></div>`},
+
+{num:7,subject:'Média Aritmética',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'A tabela a seguir mostra o total de gols marcados nas 9 rodadas de um campeonato de futebol. A média de gols por rodada desse campeonato é igual a:',
+fig:`<div class="q-fig">
+<p style="font-size:.75rem;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">TABELA — GOLS POR RODADA</p>
+<div class="tw"><table class="tt">
+<thead><tr><th>Rodada</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th><th>7ª</th><th>8ª</th><th>9ª</th></tr></thead>
+<tbody><tr><td class="kw">Gols</td><td>16</td><td>18</td><td>17</td><td>13</td><td>15</td><td>21</td><td>20</td><td>19</td><td>23</td></tr></tbody>
+</table></div></div>`,
+opts:['16','20','19','18','17'],
+cor:3,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa D — 18</div></div>
+<div class="cs"><div class="cl">🔧 Resolução</div>
+<div class="cx">Soma por partes: 16+18=34 | 34+17=51 | 51+13=64 | 64+15=79</div>
+<div class="cx">79+21=100 | 100+20=120 | 120+19=139 | 139+23=162</div>
+<div class="cx">Média: 162 ÷ 9 = 18 ✓</div></div>
+<div class="cs"><div class="cl">✅ Verificação</div>
+<p class="cp">18 está entre o menor valor (13) e o maior (23). Está no "centro" do intervalo. Correto!</p></div>
+<div class="cs"><div class="cl">🚨 Pegadinha</div>
+<p class="cp">Some os números da tabela TODOS antes de dividir. Não divida por partes. A divisão (162÷9=18) é uma só, no final.</p></div>`},
+
+{num:8,subject:'Volume de Prisma Triangular',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Uma empresa produz embalagens de plástico no formato de prisma triangular. A face da frente é um triângulo retângulo com catetos de 12 cm e 9 cm. O comprimento da embalagem é 16 cm. O volume, em centímetros cúbicos, é igual a:',
+fig:`<div class="q-fig" style="text-align:center">
+<svg width="280" height="160" viewBox="0 0 280 160" class="venn-svg">
+  <polygon points="40,130 130,130 85,50" fill="rgba(201,162,39,0.12)" stroke="var(--gold)" stroke-width="2"/>
+  <polygon points="130,130 220,130 175,50" fill="rgba(201,162,39,0.05)" stroke="rgba(201,162,39,0.4)" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="85" y1="50" x2="175" y2="50" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="40" y1="130" x2="130" y2="130" stroke="var(--gold)" stroke-width="2"/>
+  <rect x="40" y="116" width="12" height="12" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+  <text x="66" y="148" fill="#22c55e" font-size="10" font-family="sans-serif" text-anchor="middle">9 cm</text>
+  <text x="22" y="95" fill="#c9a227" font-size="10" font-family="sans-serif">12 cm</text>
+  <text x="168" y="95" fill="#60a5fa" font-size="10" font-family="sans-serif">16 cm</text>
+  <text x="152" y="148" fill="#60a5fa" font-size="10" font-family="sans-serif" text-anchor="middle">comprimento</text>
+</svg>
+<p style="font-size:.75rem;color:var(--muted);margin-top:4px">Prisma triangular: base 9cm × altura 12cm × comprimento 16cm</p></div>`,
+opts:['1.286 cm³','948 cm³','684 cm³','864 cm³','1.728 cm³'],
+cor:3,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa D — 864 cm³</div></div>
+<div class="cs"><div class="cl">🔧 Resolução em 2 Passos</div>
+<div class="cx">Passo 1 — Área do triângulo: (9 × 12) ÷ 2 = 108 ÷ 2 = 54 cm²</div>
+<div class="cx">Passo 2 — Volume: 54 × 16 = 864 cm³ ✓</div></div>
+<div class="cs"><div class="cl">✅ Verificação Inteligente</div>
+<p class="cp">Se fosse uma caixa retangular: 9×12×16 = 1.728 (Alternativa E). O prisma triangular é <strong>metade</strong> dessa caixa. 1.728 ÷ 2 = 864. Correto!</p></div>
+<div class="cs"><div class="cl">🚨 Pegadinha</div>
+<p class="cp">A letra E (1.728) é exatamente o erro de quem multiplica as 3 medidas direto, esquecendo de dividir por 2 para obter a área do triângulo.</p></div>`},
+
+{num:9,subject:'Matemática Financeira — SAC',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Beto fez um financiamento de R$20.000,00 usando o sistema de amortização constante (SAC), a uma taxa de 2% ao mês, a ser pago em 10 meses. O valor, em reais, que Beto irá pagar na 5ª prestação é igual a:',
+fig:'',
+opts:['R$ 2.240,00','R$ 2.400,00','R$ 2.320,00','R$ 2.480,00','R$ 2.000,00'],
+cor:0,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa A — R$2.240,00</div></div>
+<div class="cs"><div class="cl">🔧 Resolução em 4 Passos</div>
+<div class="cx">Passo 1 — Amortização: 20.000 ÷ 10 = R$2.000 (fixa todo mês)</div>
+<div class="cx">Passo 2 — Meses já pagos antes da 5ª: 4 meses pagos</div>
+<div class="cx">Passo 3 — Saldo Devedor: 20.000 − (4 × 2.000) = 20.000 − 8.000 = R$12.000</div>
+<div class="cx">Passo 4 — Juros: 2% × 12.000 = R$240</div>
+<div class="cx">Prestação 5: 2.000 + 240 = R$2.240 ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinhas</div>
+<p class="cp">E (R$2.000) é só a amortização, sem os juros. B (R$2.400) seria se o saldo devedor ainda fosse o total. <strong>Os juros sempre diminuem no SAC porque o saldo devedor cai.</strong></p></div>`},
+
+{num:10,subject:'Argumentação Lógica',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:`Dadas as afirmativas:
+I. Carlos não joga xadrez ou Bruno joga dama.
+II. Se Bruno joga dama, então Arthur joga gamão.
+III. Arthur não joga gamão.
+É necessariamente verdade que:`,
+fig:'',
+opts:['Carlos joga xadrez.','Se Carlos não joga xadrez, então Arthur joga gamão.','Bruno joga dama.','Arthur joga gamão.','Bruno não joga dama.'],
+cor:4,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa E — Bruno não joga dama</div></div>
+<div class="cs"><div class="cl">🔧 Método do Dominó (de baixo para cima)</div>
+<div class="cx">Âncora (III): Arthur NÃO joga gamão → certo absoluto</div>
+<div class="cx">Dominó em II: "Arthur joga gamão" = FALSO → para II ser VERDADE, "Bruno joga dama" deve ser FALSO (evita Vera Fischer)</div>
+<div class="cx">Dominó em I: "Bruno joga dama" = FALSO → para I ser VERDADE, "Carlos não joga xadrez" = VERDADE</div>
+<div class="cx">Conclusão: Bruno NÃO joga dama ✓</div></div>
+<div class="cs"><div class="cl">🚨 Análise das Alternativas</div>
+<p class="cp">A: Errado — Carlos NÃO joga xadrez. B: Forma "V→F" = Vera Fischer (Falsa). C: Errado — Bruno NÃO joga dama. D: Errado — a própria premissa III nega isso.</p></div>
+<div class="cs"><div class="cl">⭐ Bizu</div>
+<p class="cp">Sempre comece pela frase sem conectivo (a âncora). Use o efeito dominó de baixo para cima. Cada passo é determinado pelo anterior.</p></div>`},
+
+{num:11,subject:'Padrões Lógicos — Codificação',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'A palavra ABACATE está para 738, assim como BANANA está para 636 e MELANCIA está para 848. Da mesma maneira, GROSELHA está para:',
+fig:'',
+opts:['848','853','868','856','865'],
+cor:3,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa D — 856</div></div>
+<div class="cs"><div class="cl">🔧 Decifrando o Código</div>
+<div class="cx">ABACATE: 7 letras | 3 consoantes (B,C,T) | 4 vogais (A,A,A,E) | 4×2=8 → 738</div>
+<div class="cx">BANANA: 6 letras | 3 consoantes (B,N,N) | 3 vogais (A,A,A) | 3×2=6 → 636 ✓</div>
+<div class="cx">MELANCIA: 8 letras | 4 consoantes (M,L,N,C) | 4 vogais (E,A,I,A) | 4×2=8 → 848 ✓</div>
+<div class="cx">Padrão: (Total de letras)(Nº de consoantes)(Nº de vogais × 2)</div>
+<div class="cx">GROSELHA: 8 letras | 5 consoantes (G,R,S,L,H) | 3 vogais (O,E,A) | 3×2=6 → 856 ✓</div></div>
+<div class="cs"><div class="cl">⭐ Bizu</div>
+<p class="cp">Escreva a palavra, sublinhe as vogais, conte consoantes. O padrão sempre aparece visualmente quando você organiza no rascunho.</p></div>`},
+
+{num:12,subject:'Proposições Lógicas — De Morgan',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:`Considere as proposições: p: André gosta de estudar; q: Arthur gosta de viajar.
+A proposição ~ ( ~ p ∨ q ) em linguagem natural corresponde a:`,
+fig:'',
+opts:['André gosta de estudar e Arthur não gosta de viajar.','André não gosta de estudar ou Arthur gosta de viajar.','André não gosta de estudar e Arthur não gosta de viajar.','André não gosta de estudar ou Arthur não gosta de viajar.','André gosta de estudar ou Arthur não gosta de viajar.'],
+cor:0,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa A</div></div>
+<div class="cs"><div class="cl">🔧 Chuveirinho da Negação em ~ (~p ∨ q)</div>
+<div class="cx">Ataque 1: ~ ataca ~p → ~~p = p (André GOSTA de estudar)</div>
+<div class="cx">Ataque 2: ~ ataca ∨ (OU) → vira ∧ (E)</div>
+<div class="cx">Ataque 3: ~ ataca q → ~q (Arthur NÃO gosta de viajar)</div>
+<div class="cx">Resultado: p ∧ ~q = "André gosta de estudar E Arthur não gosta de viajar" ✓</div></div>
+<div class="cs"><div class="cl">🚨 Pegadinha</div>
+<p class="cp">Duas negações se cancelam: ~~p = p. Quem esquecer isso vai marcar "André NÃO gosta de estudar" — o que está errado.</p></div>`},
+
+{num:13,subject:'Proposições Lógicas — Tabela Verdade',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:`Em uma aula, cinco estudantes fizeram afirmativas:
+A: "Se 5 é primo, então 10 é primo também."
+B: "303 é múltiplo de 3 e 357 é divisível por 9."
+C: "47 é composto ou 81 é primo."
+D: "30 é múltiplo de 4 ou 108 é divisível por 9."
+E: "61 é ímpar e 51 é número primo."
+Apenas uma afirmativa estava correta. A afirmativa correta foi do estudante:`,
+fig:'',
+opts:['D','C','B','A','E'],
+cor:0,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa A — Estudante D</div></div>
+<div class="cs"><div class="cl">🔧 Analisando cada afirmativa</div>
+<div class="cx">A: "Se 5 é primo (V), então 10 é primo (F)" → V→F = Vera Fischer → FALSA</div>
+<div class="cx">B: "303 ÷ 3" (3+0+3=6 ✓ V) E "357 ÷ 9" (3+5+7=15, não é múltiplo de 9 F) → V E F = FALSA</div>
+<div class="cx">C: "47 é composto (F — 47 é primo!)" OU "81 é primo (F — 81=9×9)" → F OU F = FALSA</div>
+<div class="cx">D: "30 é múltiplo de 4 (F)" OU "108 ÷ 9" (1+0+8=9 ✓ V) → F OU V = VERDADEIRA ✓</div>
+<div class="cx">E: "61 é ímpar (V)" E "51 é primo (F — 5+1=6, divisível por 3)" → V E F = FALSA</div></div>
+<div class="cs"><div class="cl">⭐ Macete do Divisível por 9</div>
+<p class="cp">Some os algarismos. Se der múltiplo de 9, o número é divisível por 9. 108: 1+0+8=9 → é divisível. 357: 3+5+7=15 → não é (15 não é múltiplo de 9).</p></div>`},
+
+{num:14,subject:'Teoria dos Conjuntos',year:'2024',banca:'IDECAN',organ:'PM-ES',
+stmt:'Considere os conjuntos não vazios A, B e C, e o diagrama de Venn a seguir. A região em cinza no diagrama é representada por:',
+fig:`<div class="q-fig" style="text-align:center">
+<svg width="300" height="200" viewBox="0 0 300 200" class="venn-svg">
+  <!-- Círculo A (esquerda) -->
+  <circle cx="110" cy="100" r="65" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Círculo B (direita, sobrepõe A) - parte de B fora de A = cinza -->
+  <clipPath id="bMinusA"><circle cx="185" cy="100" r="65"/></clipPath>
+  <clipPath id="aClip"><circle cx="110" cy="100" r="65"/></clipPath>
+  <!-- Pinta B inteiro de cinza e depois apaga a interseção com A -->
+  <circle cx="185" cy="100" r="65" fill="rgba(201,162,39,0.25)" stroke="var(--gold)" stroke-width="2"/>
+  <circle cx="110" cy="100" r="65" fill="var(--bg)" fill-opacity="0.85" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- Pinta novamente B excluindo A -->
+  <circle cx="185" cy="100" r="65" fill="rgba(201,162,39,0.25)" stroke="var(--gold)" stroke-width="2"/>
+  <circle cx="110" cy="100" r="65" fill="var(--card)" fill-opacity="0.9" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6,3"/>
+  <!-- C (abaixo, separado de A) -->
+  <circle cx="230" cy="165" r="35" fill="rgba(201,162,39,0.35)" stroke="var(--gold)" stroke-width="2"/>
+  <!-- Labels -->
+  <text x="78" y="100" fill="#60a5fa" font-size="16" font-weight="bold" font-family="sans-serif">A</text>
+  <text x="188" y="90" fill="#c9a227" font-size="16" font-weight="bold" font-family="sans-serif">B</text>
+  <text x="226" y="170" fill="#c9a227" font-size="16" font-weight="bold" font-family="sans-serif">C</text>
+  <text x="145" y="195" fill="#94a3b8" font-size="10" font-family="sans-serif" text-anchor="middle">Região cinza = B sem A, mais C inteiro</text>
+</svg></div>`,
+opts:['(B ∪ C) − A','(B − A) ∪ C','(B ∩ C) − A','(C − A) ∪ B','(B ∪ C) ∪ (A ∩ B)'],
+cor:1,
+comm:`<div class="cs"><div class="cl">✅ GABARITO: Alternativa B — (B − A) ∪ C</div></div>
+<div class="cs"><div class="cl">📖 Lendo o Diagrama</div>
+<p class="cp">C: inteiramente cinza (inclusive onde toca em outros). B: quase todo cinza, mas a parte que encosta no A ficou branca. A: não contribui com cinza (age como apagador APENAS para B).</p></div>
+<div class="cs"><div class="cl">🔧 Montando a Fórmula</div>
+<div class="cx">Bloco 1: B inteiro menos a parte de A → (B − A)</div>
+<div class="cx">Bloco 2: C inteiro → C</div>
+<div class="cx">Juntar os dois blocos → (B − A) ∪ C ✓</div></div>
+<div class="cs"><div class="cl">🚨 Por que não é a letra A?</div>
+<p class="cp">(B ∪ C) − A apagaria o A de TUDO, inclusive de onde C toca em A. No diagrama, o C está inteiramente cinza. Logo, A não apagou o C — apenas apagou parte de B. A única fórmula que captura isso é (B−A) ∪ C.</p></div>`}
+];
+
+
+// ===== QUIZ ENGINE =====
+let cur=0,ans=[],revMode=false,revList=[];
+
+function startQuiz(){
+  cur=0;ans=[];revMode=false;revList=[];
+  document.getElementById('quizStart').classList.add('hidden');
+  document.getElementById('quizPlay').classList.remove('hidden');
+  document.getElementById('results').style.display='none';
+  renderQ();
+  goto('quiz');
+}
+
+function renderQ(){
+  const q=revMode?QS[revList[cur]]:QS[cur];
+  const total=revMode?revList.length:QS.length;
+  const n=cur+1;
+  document.getElementById('qNum').textContent=n;
+  document.getElementById('qAcertos').textContent=ans.filter(a=>a.ok).length;
+  document.getElementById('qErros').textContent=ans.filter(a=>!a.ok).length;
+  document.getElementById('qFill').style.width=((n-1)/total*100)+'%';
+  document.getElementById('qNav').classList.add('hidden');
+  const LTRS=['A','B','C','D','E'];
+  const figHtml=q.fig?`<div class="q-fig">${q.fig}</div>`:'';
+  const stmtHtml=q.stmt.replace(/\n/g,'<br>');
+  const optsHtml=q.opts.map((o,i)=>`
+    <button class="opt" onclick="pickOpt(${i})" id="opt${i}">
+      <span class="opt-l">${LTRS[i]}</span><span>${o}</span>
+    </button>`).join('');
+  document.getElementById('qArea').innerHTML=`
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-tag subj">${q.subject}</span>
+        <span class="q-tag">${q.year}</span>
+        <span class="q-tag">${q.banca}</span>
+        <span class="q-tag">${q.organ}</span>
+      </div>
+      <div class="q-n">Missão ${q.num} de ${QS.length}</div>
+      <div class="q-txt">${stmtHtml}</div>
+      ${figHtml}
+      <div class="opts">${optsHtml}</div>
+      <div class="fb" id="fbBox"></div>
+    </div>`;
+}
+
+function pickOpt(idx){
+  const q=revMode?QS[revList[cur]]:QS[cur];
+  if(document.getElementById('opt0').disabled)return;
+  const ok=idx===q.cor;
+  const LTRS=['A','B','C','D','E'];
+  for(let i=0;i<q.opts.length;i++){
+    const b=document.getElementById('opt'+i);
+    b.disabled=true;
+    if(i===idx)b.classList.add(ok?'ok':'ng');
+    if(i===q.cor&&!ok)b.classList.add('ok');
+  }
+  ans.push({qIdx:cur,sel:idx,ok});
+  document.getElementById('qAcertos').textContent=ans.filter(a=>a.ok).length;
+  document.getElementById('qErros').textContent=ans.filter(a=>!a.ok).length;
+  const fb=document.getElementById('fbBox');
+  fb.className='fb '+(ok?'ok-fb':'ng-fb');
+  fb.style.display='block';
+  fb.innerHTML=`
+    <div class="fb-title">${ok?'✅ Correto! Missão cumprida nesta questão.':'❌ Atenção! A IDECAN tentou te derrubar aqui.'}</div>
+    ${!ok?`<p style="margin-bottom:10px;font-size:.85rem;color:var(--muted)">A resposta correta era a alternativa <strong style="color:var(--green)">${LTRS[q.cor]}</strong>.</p>`:''}
+    <div class="comm">${q.comm}</div>`;
+  const navEl=document.getElementById('qNav');
+  navEl.classList.remove('hidden');
+  const total=revMode?revList.length:QS.length;
+  const isLast=cur>=total-1;
+  document.getElementById('qNextBtn').textContent=isLast?'🏆 Ver Resultado Final':'Próxima Missão →';
+  document.getElementById('qNextBtn').onclick=isLast?showResults:nextQ;
+  saveP();
+}
+
+function nextQ(){
+  cur++;
+  const total=revMode?revList.length:QS.length;
+  if(cur>=total)showResults();
+  else renderQ();
+}
+
+function showResults(){
+  const sc=ans.filter(a=>a.ok).length;
+  const tot=QS.length;
+  const pct=Math.round(sc/tot*100);
+  document.getElementById('quizPlay').classList.add('hidden');
+  document.getElementById('results').style.display='block';
+  document.getElementById('resScore').textContent=pct+'%';
+  document.getElementById('rAc').textContent=sc;
+  document.getElementById('rEr').textContent=tot-sc;
+  document.getElementById('rPct').textContent=pct+'%';
+  let cls,style,msg;
+  if(pct<30){cls='⚠️ Missão Não Concluída — Repita o Treinamento';style='background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.35)';msg='Você ficou abaixo do mínimo exigido (30%). Não desanime! Revise a teoria, foque nos módulos de Nível 1 e tente novamente. Cada erro é um aprendizado.';}
+  else if(pct<50){cls='✅ Fase Concluída — Você Sobreviveu ao Mínimo';style='background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.35)';msg='Você atingiu os 30% mínimos! Está no jogo da aprovação. Agora revise os erros e busque crescer mais nas próximas rodadas.';}
+  else if(pct<70){cls='💪 Bom Desempenho — Você Está Competitivo';style='background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.35)';msg='Excelente resultado! Com esse aproveitamento você já é competitivo. Revise os erros para chegar ao Nível Caveira.';}
+  else if(pct<90){cls='💀 Nível Caveira — Domínio Forte do Conteúdo';style='background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.35)';msg='Impressionante! Você demonstra domínio forte do conteúdo. Continue assim e a aprovação será consequência natural do seu esforço.';}
+  else{cls='⭐ TROPA DE ELITE — Desempenho Excelente';style='background:rgba(201,162,39,.15);color:var(--gold);border:1px solid rgba(201,162,39,.35)';msg='Parabéns! Você atingiu o nível máximo. Desempenho digno de um Soldado de Elite!';}
+  const clsEl=document.getElementById('resCls');
+  clsEl.textContent=cls;clsEl.setAttribute('style',style);
+  document.getElementById('resMsg').textContent=msg;
+  document.getElementById('qFill').style.width='100%';
+  goto('results');
+  saveP();
+}
+
+function restartQuiz(){
+  cur=0;ans=[];revMode=false;revList=[];
+  document.getElementById('quizStart').classList.remove('hidden');
+  document.getElementById('quizPlay').classList.add('hidden');
+  document.getElementById('results').style.display='none';
+  document.getElementById('qFill').style.width='0%';
+  localStorage.removeItem('te_t06');
+  goto('quiz');
+}
+
+function reviewErrors(){
+  const wrong=ans.filter(a=>!a.ok);
+  if(!wrong.length){alert('Parabéns! Você não errou nenhuma questão!');return;}
+  revList=wrong.map(a=>a.qIdx);
+  cur=0;revMode=true;
+  document.getElementById('results').style.display='none';
+  document.getElementById('quizStart').classList.add('hidden');
+  document.getElementById('quizPlay').classList.remove('hidden');
+  renderQ();
+  goto('quiz');
+}
+
+function saveP(){
+  try{localStorage.setItem('te_t06',JSON.stringify({ans,cur,done:cur>=QS.length}));}catch(e){}
+}
+
+function loadP(){
+  try{
+    const d=JSON.parse(localStorage.getItem('te_t06'));
+    if(d&&d.ans&&d.ans.length>0){
+      if(confirm('Existe progresso salvo. Continuar de onde parou?')){
+        ans=d.ans;cur=d.ans.length;
+        if(d.done||cur>=QS.length){showResults();}
+        else{
+          document.getElementById('quizStart').classList.add('hidden');
+          document.getElementById('quizPlay').classList.remove('hidden');
+          renderQ();
+        }
+      }
+    }
+  }catch(e){}
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+  buildMods();
+  loadP();
+  // Nav highlight on scroll
+  const secs=['hero','strategy','map','theory','quiz','results'];
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+        const id=e.target.id;
+        document.querySelectorAll('.nav-btn').forEach(b=>{
+          if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('on');
+        });
+      }
+    });
+  },{threshold:.3});
+  secs.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+});
+</script>
+</body>
+</html>
